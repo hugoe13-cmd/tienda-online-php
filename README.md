@@ -79,7 +79,7 @@ cd tienda-web
 ### Construir y levantar los contenedores en bash
 docker compose up -d --build
 
-### nstalar dependencias dentro del contenedor PHP en bash
+### Instalar dependencias dentro del contenedor PHP en bash
 docker exec -it php_app bash
 composer install
 
@@ -105,13 +105,13 @@ El sistema crea automáticamente un administrador:
 Usuario	Contraseña	Rol
 admin	   admin123	   Administrador
 
-### Uso de la aplicación
-## Catálogo
+## Uso de la aplicación
+### Catálogo
 
 Al acceder se muestra la lista de productos.
 Si no estás logueado, te redirige al login.
 
-## CRUD (solo admin)
+### CRUD (solo admin)
 
 Crear productos
 
@@ -123,7 +123,7 @@ Eliminar (soft delete)
 
 Buscar por marca o modelo
 
-## Gestión de imágenes
+### Gestión de imágenes
 
 Las imágenes se almacenan en:
 
