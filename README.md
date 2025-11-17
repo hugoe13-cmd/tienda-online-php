@@ -1,6 +1,5 @@
 # Tienda Online – CRUD de Productos (PHP + PostgreSQL)
 
-Proyecto desarrollado para el módulo **Desarrollo Web en Entorno Servidor (2º DAW)**.  
 La aplicación consiste en una **tienda online** que permite gestionar productos mediante un CRUD completo, con autenticación de usuarios y subida de imágenes.
 
 ---
