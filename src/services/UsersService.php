@@ -55,4 +55,28 @@ class UsersService
             $stmt->execute(['user_id' => $userId]);
         }
     }
+
+    public function createDefaultUserIfNotExists()
+    {
+        $stmt = $this->pdo->query("SELECT COUNT(*) FROM usuarios WHERE username = 'usuario'");
+        if ($stmt->fetchColumn() == 0) {
+
+            $hash = password_hash('usuario123', PASSWORD_BCRYPT);
+
+            $stmt = $this->pdo->prepare(
+                "INSERT INTO usuarios (username, password, nombre, apellidos, email)
+                VALUES ('usuario', :password, 'Usuario', 'Normal', 'usuario@tienda.com')"
+            );
+            $stmt->execute(['password' => $hash]);
+
+            $userId = $this->pdo->lastInsertId();
+
+            // Insertar rol normal
+            $stmt = $this->pdo->prepare(
+                "INSERT INTO user_roles (user_id, roles) VALUES (:user_id, 'ROLE_USER')"
+            );
+            $stmt->execute(['user_id' => $userId]);
+        }
+    }
+
 }

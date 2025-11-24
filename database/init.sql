@@ -1,10 +1,22 @@
 -- Usa la base de datos creada por docker-compose (tienda_db)
 \c tienda_db;
 
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+-- Tabla categorias
 CREATE TABLE IF NOT EXISTS categorias (
-  id UUID PRIMARY KEY,
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   nombre VARCHAR(255) UNIQUE NOT NULL
 );
+
+-- Inserción de categorías iniciales
+INSERT INTO categorias (nombre) VALUES
+  ('Portatil'),
+  ('Sobremesa'),
+  ('Raton'),
+  ('Teclado'),
+  ('OTROS')
+ON CONFLICT (nombre) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS productos (
   id BIGSERIAL PRIMARY KEY,

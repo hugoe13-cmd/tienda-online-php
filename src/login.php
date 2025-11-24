@@ -13,6 +13,7 @@ $pdo = $config->getDb();
 
 $usersService = new UsersService($pdo);
 $usersService->createAdminIfNotExists();
+$usersService->createDefaultUserIfNotExists();
 $session = SessionService::getInstance();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
